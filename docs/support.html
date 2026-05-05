@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — Orange Alert!</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #fafafa;
+      color: #1a1a1a;
+      line-height: 1.7;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    header {
+      border-bottom: 2px solid #f04e00;
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #f04e00;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-top: 0.4rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.3rem;
+    }
+
+    .field { margin-bottom: 1.25rem; }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.97rem;
+      font-family: inherit;
+      color: #1a1a1a;
+      background: #fafafa;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #f04e00;
+      box-shadow: 0 0 0 3px rgba(240,78,0,0.12);
+      background: #fff;
+    }
+
+    textarea { resize: vertical; min-height: 130px; }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23666' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      padding-right: 2.2rem;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 0.8rem;
+      background: #f04e00;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    button[type="submit"]:hover  { background: #d44400; }
+    button[type="submit"]:active { transform: scale(0.98); }
+
+    .success-msg {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      color: #166534;
+      font-size: 0.95rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 0.3rem;
+    }
+
+    nav {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    nav a { color: #f04e00; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #eee;
+      font-size: 0.82rem;
+      color: #aaa;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Orange Alert! Support</h1>
+      <p>Have a question or need help? Fill out the form below and we'll get back to you.</p>
+    </header>
+
+    <!-- Replace YOUR_BASIN_FORM_ID with the ID from your Basin dashboard -->
+    <form
+      action="https://usebasin.com/f/6be567b9b7bc"
+      method="POST"
+      accept-charset="UTF-8"
+      id="support-form"
+    >
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required />
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        <p class="note">We'll reply to this address.</p>
+      </div>
+
+      <div class="field">
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic" required>
+          <option value="" disabled selected>Select a topic…</option>
+          <option value="alert-subscription">Alert subscription</option>
+          <option value="unsubscribe">Unsubscribe / opt-out</option>
+          <option value="account">Account / phone number</option>
+          <option value="bug">Bug report</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Describe your issue or question…" required></textarea>
+      </div>
+
+      <!-- Basin honeypot field — keeps spam out, must stay hidden -->
+      <input type="hidden" name="_gotcha" style="display:none" />
+
+      <button type="submit">Send message</button>
+    </form>
+
+    <div class="success-msg" id="success-msg">
+      &#10003;&nbsp; Message sent! We'll be in touch soon.
+    </div>
+
+    <nav>
+      <a href="privacy-policy.html">&larr; Privacy Policy</a>
+    </nav>
+
+    <footer>&copy; 2025 Seattle Web. All rights reserved.</footer>
+  </div>
+
+  <script>
+    document.getElementById('support-form').addEventListener('submit', function (e) {
+      var form = this;
+      // Basin handles the POST; show success message after short delay
+      setTimeout(function () {
+        form.style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+      }, 800);
+    });
+  </script>
+</body>
+</html>
